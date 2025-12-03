@@ -117,14 +117,14 @@ graph TD
 ### 3.3. Nghiên cứu người dùng (User Research)
 #### 3.3.1. Chân dung người dùng (Persona)
 **Thông tin cơ bản:**
-*   **Tên:** Nguyễn Văn Minh
-*   **Tuổi:** 22
-*   **Nghề nghiệp:** Sinh viên năm cuối ĐH Bách Khoa
+*   **Tên:** Nhung Nguyễn
+*   **Tuổi:** 25
+*   **Nghề nghiệp:** Sinh viên năm cuối Hà Nội
 *   **Thu nhập:** 3-5 triệu/tháng (làm thêm)
 *   **Sở thích:** Chơi game, xem phim, ăn vặt cùng bạn bè.
 
 **Tiểu sử (Bio):**
-Minh là một sinh viên bận rộn với đồ án tốt nghiệp. Cậu thường xuyên phải ở lại trường buổi trưa hoặc thức khuya làm bài. Minh không có nhiều thời gian nấu nướng và cũng lười ra ngoài ăn một mình. Cậu rất rành công nghệ và luôn so sánh giá giữa các app trước khi đặt.
+Nhung là một sinh viên bận rộn với đồ án tốt nghiệp. Cô thường xuyên phải ở lại trường buổi trưa hoặc thức khuya làm bài. Cô không có nhiều thời gian nấu nướng và cũng lười ra ngoài ăn một mình. Cô rất rành công nghệ và luôn so sánh giá giữa các app trước khi đặt.
 
 **Mục tiêu (Goals):**
 *   Tìm được món ăn ngon, giá rẻ nhanh chóng.
@@ -226,7 +226,7 @@ Từ các bản Sketch đã chốt, nhóm tiến hành xây dựng Wireframe (kh
 Giao diện hoàn chỉnh được hiện thực hóa bằng HTML/CSS/JS, mô phỏng sát nhất với sản phẩm thực tế.
 
 #### 4.3.1. Màn hình Trang chủ (Home)
-*   **Header:** Hiển thị lời chào "Xin chào, Minh!" tạo cảm giác cá nhân hóa. Badge thông báo trên icon giỏ hàng giúp người dùng biết trạng thái giỏ.
+*   **Header:** Hiển thị lời chào "Xin chào, Nhung!" tạo cảm giác cá nhân hóa. Badge thông báo trên icon giỏ hàng giúp người dùng biết trạng thái giỏ.
 *   **Banner Khuyến mãi:** Thiết kế gradient cam bắt mắt với thông điệp "Freeship 0Đ", kèm nút kêu gọi hành động (CTA) rõ ràng.
 *   **Danh mục (Categories):** Sử dụng icon minh họa (Burger, Pizza...) đặt trong khối tròn/vuông bo góc, có trạng thái `active` đổi màu khi được chọn.
 *   **Danh sách món (Food List):** Thẻ món ăn (Card) được thiết kế đổ bóng nhẹ (soft shadow), nổi bật hình ảnh món ăn. Nút cộng (+) được thiết kế to, dễ bấm.
@@ -235,6 +235,11 @@ Giao diện hoàn chỉnh được hiện thực hóa bằng HTML/CSS/JS, mô ph
 *   **Hiệu ứng Hover/Active:** Các nút bấm và thẻ món ăn có hiệu ứng thu nhỏ nhẹ khi nhấn (scale down) tạo cảm giác phản hồi vật lý.
 *   **Thêm vào giỏ hàng:** Khi nhấn nút "+", hệ thống hiển thị thông báo dạng Toast (xuất hiện nhẹ nhàng ở trên cùng và tự biến mất) xác nhận tên món vừa thêm, đồng thời cập nhật số lượng trên icon giỏ hàng ngay lập tức.
 *   **Cuộn ngang (Horizontal Scroll):** Áp dụng cho danh sách Danh mục để tiết kiệm không gian dọc.
+
+#### 4.3.3. Các tính năng nâng cao (Advanced Features)
+*   **Mô phỏng giao diện Mobile:** Trên màn hình Desktop, ứng dụng được giới hạn trong khung hình điện thoại (kích thước iPhone X) với các góc bo tròn và thanh cuộn ẩn bên trong, giúp người xem hình dung chính xác trải nghiệm trên thiết bị di động thực tế.
+*   **Tính năng Yêu thích (Favorites):** Người dùng có thể thả tim ❤️ cho các món ăn yêu thích. Các món này sẽ được lưu vào danh sách riêng trong tab "Yêu thích" để dễ dàng tìm lại và đặt hàng.
+*   **Bộ lọc danh mục (Category Filter):** Khi chọn các biểu tượng danh mục (Burger, Pizza, Mì...), danh sách món ăn sẽ tự động lọc và chỉ hiển thị các món thuộc nhóm đó, giúp người dùng tìm kiếm nhanh chóng hơn.
 
 *(Bạn hãy mở file `prototype/index.html` trong thư mục dự án, chụp ảnh màn hình Trang chủ mới với Banner khuyến mãi và dán vào đây)*
 

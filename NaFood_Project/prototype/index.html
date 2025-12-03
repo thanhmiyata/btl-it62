@@ -16,7 +16,7 @@
             <div id="home-view" class="view active">
                 <header class="header">
                     <div class="user-info">
-                        <span class="greeting">Xin chào, <b>Minh!</b> 👋</span>
+                        <span class="greeting">Xin chào, <b>Nhung!</b> 👋</span>
                         <span class="location">📍 Hà Nội</span>
                     </div>
                     <div class="cart-icon" onclick="showView('cart-view')">
@@ -45,11 +45,12 @@
                         <span class="view-all">Xem tất cả</span>
                     </div>
                     <div class="category-list">
-                        <div class="category-item active"><span class="cat-icon">🍔</span><span class="cat-name">Burger</span></div>
-                        <div class="category-item"><span class="cat-icon">🍕</span><span class="cat-name">Pizza</span></div>
-                        <div class="category-item"><span class="cat-icon">🍜</span><span class="cat-name">Mì</span></div>
-                        <div class="category-item"><span class="cat-icon">🥤</span><span class="cat-name">Đồ uống</span></div>
-                        <div class="category-item"><span class="cat-icon">🍰</span><span class="cat-name">Bánh</span></div>
+                        <div class="category-item active" data-category="All"><span class="cat-icon">🍽️</span><span class="cat-name">Tất cả</span></div>
+                        <div class="category-item" data-category="Burger"><span class="cat-icon">🍔</span><span class="cat-name">Burger</span></div>
+                        <div class="category-item" data-category="Pizza"><span class="cat-icon">🍕</span><span class="cat-name">Pizza</span></div>
+                        <div class="category-item" data-category="Mì"><span class="cat-icon">🍜</span><span class="cat-name">Mì</span></div>
+                        <div class="category-item" data-category="Đồ uống"><span class="cat-icon">🥤</span><span class="cat-name">Đồ uống</span></div>
+                        <div class="category-item" data-category="Bánh"><span class="cat-icon">🍰</span><span class="cat-name">Bánh</span></div>
                     </div>
                 </section>
 
@@ -58,7 +59,7 @@
                         <h3>Gợi ý hôm nay</h3>
                     </div>
                     <div class="food-list">
-                        <div class="food-card">
+                        <div class="food-card" data-category="Burger">
                             <div class="food-img" style="background-color: #FFF3E0;">🍔</div>
                             <div class="food-info">
                                 <h4>Burger Bò Phô Mai</h4>
@@ -68,8 +69,9 @@
                                     <button class="add-btn" data-name="Burger Bò Phô Mai" data-price="59000">+</button>
                                 </div>
                             </div>
+                            <div class="fav-btn" onclick="toggleFavorite(event, this, 'Burger Bò Phô Mai', 59000, '🍔')">❤</div>
                         </div>
-                        <div class="food-card">
+                        <div class="food-card" data-category="Pizza">
                             <div class="food-img" style="background-color: #FFE0B2;">🍕</div>
                             <div class="food-info">
                                 <h4>Pizza Hải Sản</h4>
@@ -79,8 +81,9 @@
                                     <button class="add-btn" data-name="Pizza Hải Sản" data-price="129000">+</button>
                                 </div>
                             </div>
+                            <div class="fav-btn" onclick="toggleFavorite(event, this, 'Pizza Hải Sản', 129000, '🍕')">❤</div>
                         </div>
-                        <div class="food-card">
+                        <div class="food-card" data-category="Mì">
                             <div class="food-img" style="background-color: #FFCCBC;">🍜</div>
                             <div class="food-info">
                                 <h4>Mì Ý Sốt Kem Nấm</h4>
@@ -90,6 +93,7 @@
                                     <button class="add-btn" data-name="Mì Ý Sốt Kem Nấm" data-price="79000">+</button>
                                 </div>
                             </div>
+                            <div class="fav-btn" onclick="toggleFavorite(event, this, 'Mì Ý Sốt Kem Nấm', 79000, '🍜')">❤</div>
                         </div>
                     </div>
                 </section>
@@ -112,19 +116,7 @@
                     <h3>Đơn hàng 📄</h3>
                 </header>
                 <div class="order-list">
-                    <div class="order-card">
-                        <div class="order-header">
-                            <span class="order-id">#DH12345</span>
-                            <span class="order-status completed">Đã giao</span>
-                        </div>
-                        <div class="order-body">
-                            <h4>Cơm Tấm Sườn Bì</h4>
-                            <p>2 món • 85.000đ</p>
-                        </div>
-                        <div class="order-footer">
-                            <button class="reorder-btn">Đặt lại</button>
-                        </div>
-                    </div>
+                    <!-- Orders will be rendered here -->
                 </div>
             </div>
 
@@ -134,8 +126,8 @@
                     <h3>Tài khoản 👤</h3>
                 </header>
                 <div class="account-info">
-                    <div class="avatar">M</div>
-                    <h4>Nguyễn Văn Minh</h4>
+                    <div class="avatar">FM</div> 
+                    <h4>Nhung Nguyễn</h4>
                     <p>0987.654.321</p>
                 </div>
                 <ul class="account-menu">
@@ -160,11 +152,207 @@
                         <span>Tổng cộng:</span>
                         <span id="cart-total">0đ</span>
                     </div>
-                    <button class="checkout-btn" onclick="alert('Đặt hàng thành công!')">Đặt hàng</button>
+                    <button class="checkout-btn" onclick="goToPayment()">Đặt hàng</button>
+                </div>
+            </div>
+
+            <!-- PAYMENT VIEW -->
+            <div id="payment-view" class="view">
+                <header class="header simple-header">
+                    <div class="header-left" onclick="showView('cart-view')">
+                        <span>←</span>
+                    </div>
+                    <h3>Thanh toán 💳</h3>
+                </header>
+                <div class="payment-content">
+                    <div class="section-title">Địa chỉ nhận hàng</div>
+                    <div class="address-card">
+                        <div class="icon">📍</div>
+                        <div class="info">
+                            <h4>Nhà riêng</h4>
+                            <p>123 Đường ABC, Quận Hai Bà Trưng, Hà Nội</p>
+                            <p class="phone">0987.654.321</p>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Phương thức thanh toán</div>
+                    <div class="payment-methods">
+                        <div class="method-item selected">
+                            <span class="icon">💵</span>
+                            <span>Tiền mặt (COD)</span>
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="method-item">
+                            <span class="icon">💳</span>
+                            <span>Ví MoMo</span>
+                        </div>
+                        <div class="method-item">
+                            <span class="icon">🏦</span>
+                            <span>Tài khoản ngân hàng</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Chi tiết thanh toán</div>
+                    <div class="bill-summary">
+                        <div class="row">
+                            <span>Tổng tiền hàng</span>
+                            <span id="bill-subtotal">0đ</span>
+                        </div>
+                        <div class="row">
+                            <span>Phí vận chuyển</span>
+                            <span>15.000đ</span>
+                        </div>
+                        <div class="row total">
+                            <span>Tổng thanh toán</span>
+                            <span id="bill-total">0đ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-footer">
+                    <button class="checkout-btn" onclick="processPayment()">Xác nhận đặt hàng</button>
+                </div>
+            </div>
+
+            <!-- TRACKING VIEW -->
+            <div id="tracking-view" class="view">
+                <header class="header simple-header">
+                    <h3>Theo dõi đơn hàng 🛵</h3>
+                </header>
+                <div class="tracking-map">
+                    <!-- Simulated Map -->
+                    <div class="map-placeholder">
+                        <div class="shipper-icon" id="shipper-icon">🛵</div>
+                        <div class="path-line"></div>
+                        <div class="home-icon">🏠</div>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar" id="tracking-progress"></div>
+                    </div>
+                </div>
+                <div class="tracking-status">
+                    <div class="status-step" id="step-1">
+                        <div class="dot"></div>
+                        <div class="text">Đã xác nhận đơn hàng</div>
+                        <div class="time" id="time-1">--:--</div>
+                    </div>
+                    <div class="status-step" id="step-2">
+                        <div class="dot"></div>
+                        <div class="text">Tài xế đang đến quán</div>
+                        <div class="time" id="time-2">--:--</div>
+                    </div>
+                    <div class="status-step" id="step-3">
+                        <div class="dot"></div>
+                        <div class="text">Đang giao hàng</div>
+                        <div class="time" id="time-3">--:--</div>
+                    </div>
+                    <div class="status-step" id="step-4">
+                        <div class="dot"></div>
+                        <div class="text">Đã giao thành công</div>
+                        <div class="time" id="time-4">--:--</div>
+                    </div>
+                </div>
+                <div class="driver-info">
+                    <div class="avatar">T</div>
+                    <div class="info">
+                        <h4>Nguyễn Văn Tài</h4>
+                        <p>Honda Wave • 29H1-123.45</p>
+                    </div>
+                    <div class="actions">
+                        <button class="call-btn">📞</button>
+                        <button class="chat-btn">💬</button>
+                    </div>
+                </div>
+                <!-- Dev button to skip tracking -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <button onclick="finishTracking()" style="background: #eee; border: none; padding: 5px 10px; border-radius: 5px; color: #888; font-size: 0.8rem;">(Dev) Hoàn thành ngay</button>
+                </div>
+            </div>
+
+            <!-- RATING VIEW -->
+            <div id="rating-view" class="view">
+                <header class="header simple-header">
+                    <h3>Đánh giá đơn hàng ⭐</h3>
+                </header>
+                <div class="rating-content">
+                    <div class="rating-driver">
+                        <div class="avatar large">T</div>
+                        <h4>Nguyễn Văn Tài</h4>
+                        <p>Bạn thấy tài xế thế nào?</p>
+                        <div class="stars" id="driver-stars">
+                            <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-food">
+                        <h4>Chất lượng món ăn</h4>
+                        <p>Hương vị có đúng ý bạn?</p>
+                        <div class="stars" id="food-stars">
+                            <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-comment">
+                        <textarea placeholder="Chia sẻ thêm cảm nhận của bạn..."></textarea>
+                    </div>
+                </div>
+                <div class="cart-footer">
+                    <button class="checkout-btn" onclick="submitRating()">Gửi đánh giá</button>
                 </div>
             </div>
 
         </main>
+
+        <!-- PRODUCT DETAIL MODAL -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">×</span>
+                <div class="modal-img">
+                    <span id="modal-food-icon">🍔</span>
+                </div>
+                <div class="modal-body">
+                    <h3 id="modal-food-name">Tên món ăn</h3>
+                    <p id="modal-food-price" class="price">0đ</p>
+                    <p class="desc">Mô tả món ăn hấp dẫn kích thích vị giác.</p>
+                    
+                    <div class="options-group">
+                        <h4>Size</h4>
+                        <label class="option-item">
+                            <input type="radio" name="size" value="S" checked>
+                            <span>Nhỏ (S)</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="size" value="M">
+                            <span>Vừa (M) +5.000đ</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="size" value="L">
+                            <span>Lớn (L) +10.000đ</span>
+                        </label>
+                    </div>
+
+                    <div class="options-group">
+                        <h4>Topping</h4>
+                        <label class="option-item">
+                            <input type="checkbox" value="cheese">
+                            <span>Thêm phô mai +5.000đ</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" value="bacon">
+                            <span>Thêm thịt xông khói +10.000đ</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="qty-control">
+                        <button onclick="adjustModalQty(-1)">-</button>
+                        <span id="modal-qty">1</span>
+                        <button onclick="adjustModalQty(1)">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addModalToCart()">Thêm • <span id="modal-total-price">0đ</span></button>
+                </div>
+            </div>
+        </div>
 
         <!-- Bottom Navigation -->
         <nav class="bottom-nav">
