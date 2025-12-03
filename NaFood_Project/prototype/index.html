@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaFood - Đặt đồ ăn nhanh</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- HOME VIEW -->
+            <div id="home-view" class="view active">
+                <header class="header">
+                    <div class="user-info">
+                        <span class="greeting">Xin chào, <b>Minh!</b> 👋</span>
+                        <span class="location">📍 Hà Nội</span>
+                    </div>
+                    <div class="cart-icon" onclick="showView('cart-view')">
+                        🛒 <span class="badge">2</span>
+                    </div>
+                </header>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="🔍 Tìm món ngon, quán quen...">
+                </div>
+
+                <section class="promotion">
+                    <div class="banner">
+                        <div class="banner-content">
+                            <h3>Freeship 0Đ</h3>
+                            <p>Cho đơn từ 50k</p>
+                            <button>Lấy mã ngay</button>
+                        </div>
+                        <div class="banner-img">🛵</div>
+                    </div>
+                </section>
+
+                <section class="categories">
+                    <div class="section-header">
+                        <h3>Danh mục</h3>
+                        <span class="view-all">Xem tất cả</span>
+                    </div>
+                    <div class="category-list">
+                        <div class="category-item active"><span class="cat-icon">🍔</span><span class="cat-name">Burger</span></div>
+                        <div class="category-item"><span class="cat-icon">🍕</span><span class="cat-name">Pizza</span></div>
+                        <div class="category-item"><span class="cat-icon">🍜</span><span class="cat-name">Mì</span></div>
+                        <div class="category-item"><span class="cat-icon">🥤</span><span class="cat-name">Đồ uống</span></div>
+                        <div class="category-item"><span class="cat-icon">🍰</span><span class="cat-name">Bánh</span></div>
+                    </div>
+                </section>
+
+                <section class="popular">
+                    <div class="section-header">
+                        <h3>Gợi ý hôm nay</h3>
+                    </div>
+                    <div class="food-list">
+                        <div class="food-card">
+                            <div class="food-img" style="background-color: #FFF3E0;">🍔</div>
+                            <div class="food-info">
+                                <h4>Burger Bò Phô Mai</h4>
+                                <p class="desc">Thịt bò nướng, 2 lớp phô mai</p>
+                                <div class="price-row">
+                                    <span class="price">59.000đ</span>
+                                    <button class="add-btn" data-name="Burger Bò Phô Mai" data-price="59000">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <div class="food-img" style="background-color: #FFE0B2;">🍕</div>
+                            <div class="food-info">
+                                <h4>Pizza Hải Sản</h4>
+                                <p class="desc">Tôm, mực, ớt chuông xanh</p>
+                                <div class="price-row">
+                                    <span class="price">129.000đ</span>
+                                    <button class="add-btn" data-name="Pizza Hải Sản" data-price="129000">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="food-card">
+                            <div class="food-img" style="background-color: #FFCCBC;">🍜</div>
+                            <div class="food-info">
+                                <h4>Mì Ý Sốt Kem Nấm</h4>
+                                <p class="desc">Sốt kem nấm truffle, thịt xông khói</p>
+                                <div class="price-row">
+                                    <span class="price">79.000đ</span>
+                                    <button class="add-btn" data-name="Mì Ý Sốt Kem Nấm" data-price="79000">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FAVORITES VIEW -->
+            <div id="favorites-view" class="view">
+                <header class="header simple-header">
+                    <h3>Yêu thích ❤️</h3>
+                </header>
+                <div class="content-placeholder">
+                    <p>Bạn chưa có món ăn yêu thích nào.</p>
+                    <button class="cta-btn" onclick="showView('home-view')">Khám phá ngay</button>
+                </div>
+            </div>
+
+            <!-- ORDERS VIEW -->
+            <div id="orders-view" class="view">
+                <header class="header simple-header">
+                    <h3>Đơn hàng 📄</h3>
+                </header>
+                <div class="order-list">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#DH12345</span>
+                            <span class="order-status completed">Đã giao</span>
+                        </div>
+                        <div class="order-body">
+                            <h4>Cơm Tấm Sườn Bì</h4>
+                            <p>2 món • 85.000đ</p>
+                        </div>
+                        <div class="order-footer">
+                            <button class="reorder-btn">Đặt lại</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNT VIEW -->
+            <div id="account-view" class="view">
+                <header class="header simple-header">
+                    <h3>Tài khoản 👤</h3>
+                </header>
+                <div class="account-info">
+                    <div class="avatar">M</div>
+                    <h4>Nguyễn Văn Minh</h4>
+                    <p>0987.654.321</p>
+                </div>
+                <ul class="account-menu">
+                    <li>Ví ưu đãi <span>></span></li>
+                    <li>Địa chỉ đã lưu <span>></span></li>
+                    <li>Cài đặt <span>></span></li>
+                    <li class="logout">Đăng xuất</li>
+                </ul>
+            </div>
+
+            <!-- CART VIEW -->
+            <div id="cart-view" class="view">
+                <header class="header simple-header">
+                    <h3>Giỏ hàng 🛒</h3>
+                    <span class="clear-cart" onclick="clearCart()">Xóa tất cả</span>
+                </header>
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items will be rendered here -->
+                </div>
+                <div class="cart-footer">
+                    <div class="total-row">
+                        <span>Tổng cộng:</span>
+                        <span id="cart-total">0đ</span>
+                    </div>
+                    <button class="checkout-btn" onclick="alert('Đặt hàng thành công!')">Đặt hàng</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-target="home-view">🏠 Trang chủ</div>
+            <div class="nav-item" data-target="favorites-view">❤️ Yêu thích</div>
+            <div class="nav-item" data-target="orders-view">📄 Đơn hàng</div>
+            <div class="nav-item" data-target="account-view">👤 Tài khoản</div>
+        </nav>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

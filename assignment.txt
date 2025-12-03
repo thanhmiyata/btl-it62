@@ -1,0 +1,79 @@
+Đề 2401
+Nghiên cứu thiết kế trải nghiệm người dùng cho App đặt đồ ăn NaFood
+Đề 2402
+Thiết kế trải nghiệm người dùng cho ứng dụng theo dõi sức khỏe Health Anpha
+Đề 2403
+Thiết kế trải nghiệm người dùng cho ứng dụng quản lý thu chi tài chính cá nhân
+Đề 2404
+Nghiên cứu thiết kế trải nghiệm người dùng cho ứng dụng chăm sóc thú cứng Miumiu
+Đề 2405
+Nghiên cứu thiết kê trải nghiệm người dùng cho ứng dụng quản lý điểm rèn luyện cho sinh viên
+Đề 2406
+Thiết kế trải nghiệm người dùng cho ứng dụng đặt cafe Life Café
+Đề 2407
+Nghiên cứu thiết kế trải nghiệm người dùng cho ứng dụng bán cây trang trí văn phòng Office
+Green.
+Đề 2408
+Thiết kế trải nghiệm người dùng cho ứng dụng bán nước hoa nam Xmen
+Đề 2409
+Thiết kế trải nghiệm người dùng cho ứng dụng quản lý nhà hàng ăn SeaSea
+Đề 2010
+Nghiên cứu thiết kế trải nghiệm người dùng cho ứng dụng tìm nhà trọ Sfit
+
+GỢI Ý LÀM BÁO CÁO BÀI TẬP LỚN
+
+GIỚI THIỆU ĐỀ TÀI
+CHƯƠNG 1. CƠ SỞ LÝ THUYẾT
+2.1. Ux là gì?
+2.1.1. Lịch sử ra đời ux
+2.1.2. Khái niệm
+2.1.3. Các thiết kế khác trong ux design
+2.2. Phương pháp nghiên cứu người dùng
+2.2.1. pp…
+….
+2.3. Quy trình thiết kế
+2.3.1…..
+2.4. Phương pháp đánh giá
+2.4.1. pp….
+…
+CHƯƠNG 2. Ý TƯỞNG THIẾT KẾT ỨNG DỤNG (VẬN DỤNG CƠ SỞ LÝ
+THUYẾT XÂY DỰNG ỨNG DỤNG)
+3.1. Xây dựng mục tiêu ứng dụng (chức năng)
+….
+3.2. Sơ đồ hóa các chức năng (luồng xử lý dữ liệu/kiến trúc thông tin)
+//Vẽ ra sơ đồ để người dùng thực hiện các mục tiêu
+3.2. Nghiên cứu người dùng (đánh giá chức năng)
+….
+Chốt chức năng sẽ triển khai cho ứng dụng
+3.3. Triển khai xây dựng chức năng (áp dụng quy trình thiết kế để xây dựng)
+….
+Triển khai (xây dựng ý tưởng) -> đưa ra ý tưởng phác thảo thiết kế cho chức năng đó
+
+TRƯỜNG ĐẠI HỌC MỞ HÀ NỘI
+
+ĐỀ THI BÀI TẬP LỚN
+MÔN: THIẾT KẾ TRẢI NGHIỆM NGƯỜI
+DÙNG
+
+3.4. Đánh giá (đánh giá các ý tưởng ở mục 3.3.)
+->Dùng phương pháp đánh giá nào? -> chốt đưa ra ý tưởng cuối cùng để triển khai bước
+tiếp theo
+CHƯƠNG 3. TRIỂN KHAI
+4.1. Ý tưởng triển khai (ý tưởng được lấy từ 3.4) (chốt bản Sketch)
+4.2. Triển khai (wireframe)
+4.3. Thiết kế (Prototype)
+KẾT LUẬN
+
+TÀI LIỆU THAM KHẢO
+
+Lưu ý: Thời gian làm bài tập lớn là 2 tuần
+
+TRƯỜNG ĐẠI HỌC MỞ HÀ NỘI
+
+ĐỀ THI BÀI TẬP LỚN
+MÔN: THIẾT KẾ TRẢI NGHIỆM NGƯỜI
+DÙNG
+
+Lưu ý: Thời gian làm bài tập lớn là 2 tuần
+
+
